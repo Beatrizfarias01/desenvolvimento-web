@@ -1,0 +1,280 @@
+
+--- PAGE 1 ---
+Tema 2: Gestão Integrada de Tempo, Tarefas e Produtividade
+     aplicativo mobile para gestão integrada da rotina docente.
+  
+           Beatriz Farias,
+          Davi Cabral,
+Lana Ramos,
+           Pedro Gabriel.
+          Vitória da Conquista — BA
+                                                             2026
+
+--- PAGE 2 ---
+1. Resumo e Contextualização do Problema
+O diagnóstico realizado no Bloco 1 partiu da observação direta da rotina de professores da  
+educação básica e superior, que hoje precisam alternar entre cinco a sete canais digitais  
+distintos  —  e-mail  institucional,  WhatsApp,  plataforma  de  ensino  (AVA),  calendário  e 
+serviços de armazenamento como o Drive — apenas para manter o controle das próprias  
+obrigações. Esse cenário foi sintetizado em quatro dores recorrentes: dificuldade para  
+priorizar  o  que  realmente  importa,  excesso  de  notificações  e  interrupções,  falta  de 
+integração entre ferramentas e ausência de automação em tarefas repetitivas, como o envio 
+de comunicados e a geração de relatórios de correção.
+Esse diagnóstico não é isolado. O relatório TALIS 2018, conduzido pela OCDE, indica que  
+parte considerável da carga semanal de professores brasileiros é consumida por atividades 
+administrativas  e  de  organização  —  planejamento  de  horários,  controle  de  prazos, 
+comunicação com a coordenação — em detrimento do tempo dedicado à preparação de  
+aulas e à correção qualificada de atividades. Estudos sobre esgotamento docente, como os 
+de Carlotto (2011), associam essa sobrecarga de tarefas fragmentadas e mal geridas ao  
+aumento de sintomas de exaustão emocional, reforçando que o problema não é apenas de 
+produtividade, mas também de saúde ocupacional.
+No Bloco 1, a equipe avaliou cinco ferramentas de gestão de tarefas amplamente utilizadas 
+(Trello, Todoist, Asana, Notion e Microsoft To Do) e recomendou o Trello, associado a  
+rotinas de automação, como resposta imediata e de baixo custo às dores identificadas. Essa 
+recomendação continua válida como solução de prateleira, mas ela também expôs uma  
+limitação: nenhuma das ferramentas comparadas foi desenhada para o contexto específico 
+da docência — nenhuma cruza nativamente calendário de aulas, prazos institucionais e  
+prioridade pedagógica em uma única visão. É esse espaço que a proposta técnica deste  
+Bloco 2 pretende ocupar.
+Assim, o objetivo deste documento é especificar tecnicamente o aplicativo Ritmo, uma  
+solução  mobile  multiplataforma  (Flutter/Dart)  que  combina  calendário  inteligente,  
+gerenciador de tarefas por prioridade e gráficos de acompanhamento de rotina em uma  
+arquitetura em camadas, com sincronização de dados em tempo real.
+
+--- PAGE 3 ---
+2. Revisão de Literatura e Fundamentação Teórica
+2.1 Gestão do tempo e critérios de priorização
+A lógica de priorização do Ritmo é fundamentada na matriz de urgência e importância  
+popularizada por Covey (1994) em First Things First, que classifica tarefas em quatro  
+quadrantes e defende que o tempo do profissional deve ser redirecionado das tarefas  
+urgentes-porém-não-importantes para as importantes-porém-não-urgentes — exatamente o 
+tipo de tarefa (planejamento de aula, formação continuada) que mais se perde na rotina  
+fragmentada identificada no Bloco 1.
+Também recorremos ao método Getting Things Done, de Allen (2001), estruturado em cinco 
+etapas: capturar, esclarecer, organizar, refletir e engajar. Vale registrar uma constatação da 
+própria equipe: o checklist que ilustrou a capa da apresentação do Bloco 1 — Planejar,  
+Priorizar, Executar, Acompanhar, Refletir — reproduz quase integralmente esse ciclo, ainda 
+que tenha sido definido antes de recorrermos formalmente à literatura de referência. Essa  
+coincidência não é acidental; ela confirma que o ciclo intuitivo observado na rotina docente  
+tem lastro teórico consolidado, e por isso ele foi adotado como espinha dorsal da navegação 
+do aplicativo (seção 3.3).
+2.2 Sobrecarga digital e desgaste docente
+A fragmentação de ferramentas tem custo cognitivo. Segundo a OCDE (2019), no relatório  
+TALIS 2018, a distribuição do tempo de trabalho docente fora da sala de aula é um dos  
+principais fatores de insatisfação profissional relatados por professores em diversos países, 
+incluindo o Brasil. Carlotto (2011), em estudo sobre a Síndrome de Burnout em professores, 
+associa a sobreposição de demandas administrativas às dimensões de exaustão emocional 
+e despersonalização do trabalho docente. Esses achados sustentam a hipótese de que uma 
+ferramenta que reduza a carga de organização manual tem impacto que vai além da  
+produtividade, alcançando o bem-estar do usuário.
+2.3 Design de dashboards e usabilidade
+A camada de apresentação do Ritmo segue os princípios de Few (2006), em Information  
+Dashboard  Design,  que  recomenda  dashboards  com  baixa  densidade  de  elementos 
+decorativos  e  alta  razão  dado-tinta,  permitindo  leitura  em  um  único  relance.  As  dez 
+heurísticas de usabilidade de Nielsen (1994) — em especial visibilidade do estado do  
+sistema e prevenção de erros — orientaram decisões como a exibição do estado de  
+sincronização e a confirmação antes da exclusão de tarefas. Também recorremos a Norman 
+
+--- PAGE 4 ---
+(2013), em The Design of Everyday Things, cujo conceito de affordance justifica o uso de  
+ícones e cores (mantendo a paleta azul-marinho e dourado já validada na identidade visual 
+do Bloco 1) para sinalizar prioridade sem exigir leitura de texto.
+2.4 Arquitetura em camadas e padrões de software
+A separação em camadas do aplicativo segue os princípios de Clean Architecture descritos 
+por Martin (2017), que defende o isolamento das regras de negócio (domínio) em relação a 
+frameworks e detalhes de interface, tornando o sistema testável e substituível. O padrão  
+Repository, discutido por Fowler (2002) em Patterns of Enterprise Application Architecture,  
+foi adotado para abstrair o acesso ao Firebase, de modo que a camada de domínio nunca  
+dependa diretamente do SDK do Firestore.
+2.5 Desenvolvimento multiplataforma com Flutter
+A escolha do Flutter como framework de front-end se apoia na literatura técnica de Windmill 
+(2019), Flutter in Action, que descreve o modelo declarativo de widgets e o hot reload como 
+fatores que reduzem o tempo de ciclo entre alteração de interface e validação visual —  
+relevante para uma equipe de quatro integrantes com prazo de doze semanas.
+2.6 Sincronização de dados em tempo real
+A camada de dados utiliza o Cloud Firestore, cujo modelo de listeners (snapshots) é descrito 
+por Moroney (2017) em The Definitive Guide to Firebase, permitindo que alterações feitas  
+em um dispositivo (por exemplo, marcar uma tarefa como concluída no celular) sejam  
+refletidas automaticamente em qualquer outra sessão autenticada, sem necessidade de  
+recarregar a tela — requisito citado explicitamente no enunciado deste Bloco ("sincronização 
+fluida de dados em tempo real").
+3. Proposta de Solução Tecnológica
+Nome do produto: Ritmo. A proposta amplia a recomendação do Bloco 1 (uso do Trello) ao 
+especificar um aplicativo próprio, desenhado para o contexto docente, mantendo a mesma  
+identidade  visual  (azul-marinho  e  dourado)  e  incorporando  o  conceito  de  sugestões 
+automáticas de priorização já esboçado na etapa anterior.
+3.1 Arquitetura em camadas
+O sistema foi dividido em quatro camadas, seguindo a Clean Architecture (Martin, 2017):
+
+--- PAGE 5 ---
+● Apresentação (lib/presentation): telas e widgets Flutter, responsáveis exclusivamente 
+por renderizar estado e capturar eventos do usuário (toques, formulários).
+● Gerenciamento de estado (lib/state): implementado com Provider/Riverpod, expõe  
+streams e notifiers consumidos pelos widgets via StreamBuilder/Consumer, sem  
+lógica de negócio própria.
+● Domínio (lib/domain): entidades (Tarefa, EventoDeCalendario, MetricaDeRotina) e  
+casos  de  uso,  incluindo  o  algoritmo  de  priorização  urgente/importante;  camada 
+independente de Flutter e de Firebase, testável isoladamente.
+● Dados/Integração (lib/data): repositórios que implementam interfaces do domínio,  
+traduzindo  chamadas  para  o  Firebase  (Firestore,  Auth,  Cloud  Functions,  Cloud 
+Messaging).
+Essa separação permite, por exemplo, substituir o Firebase por outro backend no futuro sem 
+alterar a lógica de priorização nem as telas — apenas a camada de dados seria reescrita.
+Figura 1 – Arquitetura em camadas do aplicativo Ritmo
+Fonte: elaborado pelos autores (2026).
+3.2 Integração front-end e back-end
+O  front-end  (Flutter/Dart)  comunica-se  com  o  back-end  (Firebase)  por  dois  padrões 
+complementares:
+● Chamadas assíncronas pontuais (Future/async-await): login, criação e edição de  
+uma tarefa, marcação de conclusão — operações que têm início e fim definidos.
+
+--- PAGE 6 ---
+● Fluxos contínuos (Stream/StreamBuilder): listagem de tarefas do dia, progresso  
+semanal e eventos do calendário, que precisam refletir mudanças em tempo real  
+feitas pelo próprio usuário ou, futuramente, por integrações institucionais.
+O back-end é composto por: Firebase Authentication (login por e-mail/senha e Google Sign-
+In, pensado para contas institucionais); Cloud Firestore como banco de dados NoSQL para 
+tarefas, eventos e métricas; Cloud Functions para executar, no servidor, o recálculo de  
+prioridade quando um prazo se aproxima e para disparar lembretes; e Firebase Cloud  
+Messaging para as notificações push, substituindo o excesso de alertas dispersos em  
+múltiplos aplicativos por um único canal configurável pelo usuário.
+Figura 2 – Integração entre front-end (Flutter) e back-end (Firebase)
+Fonte: elaborado pelos autores (2026).
+3.3 Fluxo de navegação
+● Login/Onboarding — autenticação e, no primeiro acesso, importação opcional de  
+compromissos já existentes.
+● Dashboard — visão do dia: tarefas prioritárias, próximos compromissos do calendário 
+e indicador rápido de progresso semanal.
+● Calendário Inteligente — visualização mensal/semanal sincronizada com as tarefas,  
+permitindo reagendar por arrastar-e-soltar.
+● Gerenciador de Tarefas — lista organizada pela matriz urgente/importante, com filtros 
+por disciplina/turma e marcação de conclusão.
+● Acompanhamento  —  gráficos  de  rotina  (tarefas  concluídas  por  semana,  tempo 
+estimado versus realizado), construídos com o pacote fl_chart.
+
+--- PAGE 7 ---
+● Configurações — preferências de notificação, integração de contas e exportação de  
+dados.
+Figura 3 – Fluxo de navegação do aplicativo
+Fonte: elaborado pelos autores (2026).
+3.4 Lógica de priorização
+Cada tarefa recebe uma pontuação de prioridade calculada a partir de dois fatores definidos 
+pelo próprio usuário e pelo sistema: a proximidade do prazo (peso maior quanto mais  
+próxima a data-limite) e a importância atribuída manualmente (baixa, média, alta), inspirada 
+diretamente  na  matriz  de  Covey  (1994).  O  resultado  organiza  a  lista  de  tarefas 
+automaticamente e reproduz, em linguagem de interface, o tipo de sugestão já esboçado no 
+Bloco 1 (por exemplo, "prazo próximo e impacto alto"), agora como regra de negócio  
+determinística na camada de domínio, e não apenas como conceito ilustrativo.
+Figura 4 – Matriz urgente/importante que fundamenta a priorização (adaptada de Covey, 1994)
+Fonte: elaborado pelos autores (2026).
+
+--- PAGE 8 ---
+3.5 Diretrizes de design do dashboard
+Seguindo Few (2006) e as heurísticas de Nielsen (1994), o Dashboard do Ritmo limita-se a 
+três blocos de informação visíveis sem rolagem — tarefas do dia, próximo compromisso e  
+progresso semanal — evitando a sobrecarga de notificações que originou o problema  
+relatado no Bloco 1. Cores são usadas com significado consistente (dourado para prioridade 
+alta, tons neutros para o restante), e todo estado de sincronização com o Firestore é  
+sinalizado de forma explícita na interface.
+Figura 5 – Wireframes de baixa fidelidade das telas principais
+Fonte: elaborado pelos autores (2026).
+4. Plano de Implementação
+4.1 Stack tecnológica
+● Front-end:  Flutter  (Dart)  3.x,  Provider/Riverpod  para  gerenciamento  de  estado, 
+fl_chart para os gráficos de acompanhamento.
+● Back-end: Firebase — Authentication, Cloud Firestore, Cloud Functions (Node.js) e  
+Cloud Messaging.
+● Prototipagem:  Figma,  para  wireframes  e  testes  de  navegação  antes  da  
+implementação em código.
+● Versionamento e organização: Git/GitHub, com um quadro Trello (reaproveitando a  
+recomendação do Bloco 1) para a própria gestão do projeto pela equipe.
+
+--- PAGE 9 ---
+● Testes: testes unitários na camada de domínio (lógica de priorização) e testes  
+manuais de usabilidade com professores voluntários.
+4.2 Cronograma de desenvolvimento
+Semana Período Atividade Entregável
+1–2 22/09 – 05/10 Refinamento  do  escopo,  
+wireframes  e  protótipo  
+navegável  no  Figma  
+(Dashboard,  Calendário,  
+Tarefas, Acompanhamento)
+Protótipo  de  baixa/média 
+fidelidade
+3–4 06/10 – 19/10 Setup  do  projeto  Flutter,  
+estruturação  das  camadas  
+(presentation/state/domain/data
+)  e  configuração  do  Firebase 
+(Auth,  Firestore,  regras  de  
+segurança)
+Repositório  inicial  +  
+ambiente  Firebase  
+configurado
+5–6 20/10 – 02/11 Implementação  do  módulo  de 
+autenticação  e  da  tela  de  
+Dashboard com cartões-resumo
+Login  funcional  +  
+Dashboard  estático  
+conectado ao Firestore
+7–8 03/11 – 16/11 Implementação  do  Calendário 
+Inteligente e do Gerenciador de 
+Tarefas  com  a  matriz  de  
+priorização urgente/importante
+Módulos  de  calendário  e 
+tarefas  com  CRUD  
+completo
+9 17/11 – 23/11 Implementação dos gráficos de  
+acompanhamento  de  rotina  
+(fl_chart) e das notificações via  
+Firebase Cloud Messaging
+Tela de Acompanhamento  
++ notificações ativas
+10 24/11 – 30/11 Testes  de  integração,  testes 
+com  usuários-piloto  (2  a  3  
+docentes voluntários) e ajustes  
+de usabilidade
+Relatório de testes e lista  
+de ajustes
+11 01/12 – 07/12 Correções  decorrentes  dos  
+testes, revisão de desempenho  
+Documento  técnico  
+
+--- PAGE 10 ---
+e  consolidação  da  
+documentação técnica final
+revisado
+12 08/12 – 15/12 Ensaio  e  apresentação  do  
+debate  avaliativo,  defesa  da 
+arquitetura e da viabilidade da  
+solução
+Apresentação  final  +  
+defesa
+O cronograma foi construído a partir da data de entrega deste Bloco (22/09/2026) até a  
+apresentação do debate avaliativo, mantendo uma reserva de uma semana (semana 11)  
+exclusivamente para ajustes decorrentes dos testes com usuários, etapa considerada crítica 
+para a validação da hipótese central do projeto: a de que uma solução dedicada reduz a  
+carga cognitiva de organização mais do que uma combinação de ferramentas genéricas.
+Figura 6 – Cronograma de desenvolvimento em 12 semanas
+Fonte: elaborado pelos autores (2026).
+
+--- PAGE 11 ---
+5. Referências Bibliográficas
+CARLOTTO, Mary Sandra. Síndrome de Burnout em professores: prevalência e fatores  
+associados. Psicologia: Teoria e Pesquisa, Brasília, v. 27, n. 4, p. 403-410, 2011.
+COVEY, Stephen R.; MERRILL, A. Roger; MERRILL, Rebecca R. First Things First. New  
+York: Simon & Schuster, 1994.
+FEW, Stephen. Information Dashboard Design: The Effective Visual Communication of Data. 
+Sebastopol: O'Reilly Media, 2006.
+FOWLER, Martin. Patterns of Enterprise Application Architecture. Boston: Addison-Wesley, 
+2002.
+MARTIN, Robert C. Clean Architecture: A Craftsman's Guide to Software Structure and  
+Design. Boston: Prentice Hall, 2017.
+MORONEY, Laurence. The Definitive Guide to Firebase: Build Android Apps on Google's  
+Mobile Platform. Berkeley: Apress, 2017.
+NIELSEN, Jakob. Usability Engineering. San Francisco: Morgan Kaufmann, 1994.
+NORMAN, Donald A. The Design of Everyday Things. Revised and expanded edition. New  
+York: Basic Books, 2013.
+ORGANIZAÇÃO PARA A COOPERAÇÃO E DESENVOLVIMENTO ECONÔMICO (OCDE). 
+TALIS 2018 Results (Volume I): Teachers and School Leaders as Lifelong Learners. Paris:  
+OECD Publishing, 2019.
+WINDMILL, Eric. Flutter in Action. Shelter Island: Manning Publications, 2019.
